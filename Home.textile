@@ -1,0 +1,26 @@
+** Day1-Linux系统查看**
+
+1. 查看系统内核
+    uname -a
+
+2. 查看操作系统的版本
+    cat /etc/redhat-release
+
+3. 查看网络配置信息
+   * ifconfig
+   得到如下信息：
+    eth0 inet addr: 00:xx:xx:xx:xx:xx  #IP地址
+    eth1 ...
+    lo   ...    #用于测试的虚拟接口
+   * 对于eth0
+    执行 less /etc/sysconfig/network-scripts/ifcfg-th0
+    输出信息日下：
+         DEVICE=eth0     #设备名称
+         HWADDR=00:xx:xx:xx:xx:xx    #物理地址
+         ONBOOT=yes
+         TYPE=Ethernet
+         BOOTPROTO=none
+         IPADDR=10.1.3.101  #IP地址 
+         GATEWAY=10.1.3.1  #网关  
+         NETMASK=255.255.255.0 #掩码
+    
